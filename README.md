@@ -4,6 +4,9 @@ Deobfuscated source of the Minecraft client **Boze 1.0.27** (`boze-1.0.27_1.jar`
 The jar was protected with **Zelix KlassMaster 22.0.1** (ZKM). All work was static:
 no class from the target jar was ever loaded or run.
 
+# Anti-DMCA Mirror
+- In case this repo gets deleted, please save this link: https://git.skidsolutions.xyz/WatchdogCriticals/OpenBoze
+
 ## How it was made
 
 | Step | Tool | Result |
