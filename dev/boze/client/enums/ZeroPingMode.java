@@ -1,0 +1,73 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package dev.boze.client.enums;
+
+import dev.boze.client.core.ZkmStringPool;
+
+public final class ZeroPingMode
+extends Enum {
+    public static final ZeroPingMode Off;
+    public static final ZeroPingMode On;
+    public static final ZeroPingMode ZeroPing;
+    private static final ZeroPingMode[] a;
+
+    public static ZeroPingMode[] values() {
+        return (ZeroPingMode[])a.clone();
+    }
+
+    public static ZeroPingMode valueOf(String string) {
+        return Enum.valueOf(ZeroPingMode.class, string);
+    }
+
+    /*
+     * WARNING - Possible parameter corruption
+     * WARNING - void declaration
+     */
+    private ZeroPingMode() {
+        void var2_-1;
+        void var1_-1;
+    }
+
+    private static ZeroPingMode[] a(Object[] objectArray) {
+        return new ZeroPingMode[]{Off, On, ZeroPing};
+    }
+
+    static {
+        long l = 0x28EFCDA9DCFEL ^ 0x3F0E48E9AC23L;
+        Off = new ZeroPingMode("Off", 0);
+        On = new ZeroPingMode("On", 1);
+        ZeroPing = new ZeroPingMode("ZeroPing", 2);
+        a = ZkmStringPool.a("r", (Object)new Object[0], (long)8485601851137786997L, (long)l);
+    }
+
+    private static String a(byte[] byArray) {
+        int n = 0;
+        int n2 = byArray.length;
+        char[] cArray = new char[n2];
+        for (int i = 0; i < n2; ++i) {
+            char c;
+            int n3 = 0xFF & byArray[i];
+            if (n3 < 192) {
+                cArray[n++] = (char)n3;
+                continue;
+            }
+            if (n3 < 224) {
+                c = (char)((char)(n3 & 0x1F) << 6);
+                n3 = byArray[++i];
+                c = (char)(c | (char)(n3 & 0x3F));
+                cArray[n++] = c;
+                continue;
+            }
+            if (i >= n2 - 2) continue;
+            c = (char)((char)(n3 & 0xF) << 12);
+            n3 = byArray[++i];
+            c = (char)(c | (char)(n3 & 0x3F) << 6);
+            n3 = byArray[++i];
+            c = (char)(c | (char)(n3 & 0x3F));
+            cArray[n++] = c;
+        }
+        return new String(cArray, 0, n);
+    }
+}
+
