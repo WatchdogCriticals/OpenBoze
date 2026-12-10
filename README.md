@@ -85,5 +85,3 @@ java -cp "out;lib/*" Remap work/step2.jar mapping.tsv step5.jar remap.tsv
 java -jar cfr.jar step5.jar --outputdir src
 python tools/clean.py src
 ```
-
-CFR: <https://github.com/leibnitz27/cfr> (0.152). ZKM tools: `deobf-tools-main/`.
